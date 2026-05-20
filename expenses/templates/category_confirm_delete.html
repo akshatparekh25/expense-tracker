@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Confirm delete</h3>
+
+<p>Are you sure you want to delete category "{{ category.name }}"?</p>
+<p><small class="text-muted">Related expenses will be set to NULL.</small></p>
+
+<form method="post">{% csrf_token %}
+  <button class="btn btn-danger">Yes, delete</button>
+  <a class="btn btn-secondary" href="{% url 'expenses:category_list' %}">Cancel</a>
+</form>
+
+{% endblock %}

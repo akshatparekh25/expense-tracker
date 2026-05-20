@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ action }} Category</h3>
+
+<form method="post">{% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input name="name" class="form-control" value="{{ category.name|default_if_none:'' }}" required>
+  </div>
+
+  <button class="btn btn-success">Save</button>
+  <a class="btn btn-secondary" href="{% url 'expenses:category_list' %}">Cancel</a>
+</form>
+
+{% endblock %}

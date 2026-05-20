@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Welcome — Expense Tracker{% endblock %}
+{% block content %}
+<div class="text-center mt-5">
+  <h1>Welcome to Expense Tracker Services To Manage Your Income Expenses</h1>
+  <p><a class="btn btn-primary" href="{% url 'expenses:signup' %}">Get started — Signup</a></p>
+</div>
+{% endblock %}
